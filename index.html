@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Süßes Archiv - 독일 마트 간식 아카이브</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
+        
+        /* 둥글둥글 극강의 귀여운 헤드라인 폰트 - 카페24 써라운드 */
+        @font-face {
+            font-family: 'Cafe24Ssurround';
+            src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/Cafe24Ssurround.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            background-color: #FFFDF9; /* 부드러운 우유빛 미색 */
+            color: #222222;
+            overflow-x: hidden;
+        }
+
+        .font-title {
+            font-family: 'Cafe24Ssurround', sans-serif;
+        }
+
+        /* 부드러운 스크롤 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 초콜릿 질감의 동글동글 맞춤 스크롤바 */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFDF9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #5D4037; /* 밀크 초코 컬러 */
+            border-radius: 999px;
+            border: 2px solid #FFFDF9;
+        }
+
+        /* 통통 튀는 애니메이션 효과들 */
+        .hover-bounce {
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.3), box-shadow 0.3s ease;
+        }
+        .hover-bounce:hover {
+            transform: translateY(-8px) scale(1.02);
+        }
+        
+        /* 쫀득한 젤리곰 둥둥 애니메이션 */
+        @keyframes float-bear {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+        .animate-float-bear {
+            animation: float-bear 4s infinite ease-in-out;
+        }
+
+        /* 달콤한 디저트 둥둥/회전 애니메이션 */
+        @keyframes float-sweet {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            50% { transform: translateY(-16px) rotate(15deg) scale(1.08); }
+        }
+        .animate-float-sweet {
+            animation: float-sweet 4.5s infinite ease-in-out;
+        }
+
+        /* 캐릭터 통통 뛰기 */
+        @keyframes character-bounce {
+            0%, 100% { transform: translateY(0) scaleY(1); }
+            50% { transform: translateY(-8px) scaleY(0.95); }
+        }
+        .animate-character-bounce {
+            animation: character-bounce 2s infinite ease-in-out;
+        }
+
+        /* 말풍선 깜빡임 */
+        @keyframes bubble-pop {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .animate-bubble {
+            animation: bubble-pop 3s infinite ease-in-out;
+        }
+
+        /* 지도 핀의 맥박 애니메이션 */
+        @keyframes pin-pulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0px rgba(93,64,55,0)); }
+            50% { transform: scale(1.15); filter: drop-shadow(0 0 8px rgba(93,64,55,0.6)); }
+        }
+        .pin-active {
+            animation: pin-pulse 1.8s infinite ease-in-out;
+        }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandOrange: '#FF7A00',      /* 하리보 대표 오렌지색 */
+                        brandCream: '#FFFDF9',       /* 부드러운 우유빛 바탕 */
+                        brandDark: '#3E2723',        /* 진한 다크초콜릿 브라운 */
+                        brandChoco: '#5D4037',       /* 부드러운 밀크초콜릿 브라운 */
+                        brandCaramel: '#8D6E63',     /* 달콤한 카라멜 브라운 */
+                        brandYellow: '#FFF4D4',      /* 말랑말랑 바나나 옐로우 */
+                        brandMint: '#EAF9F5',        /* 상큼한 민트 화이트 */
+                    },
+                    boxShadow: {
+                        'premium': '0 12px 25px -5px rgba(93, 64, 55, 0.15)',
+                        'sweet': '0 18px 36px -10px rgba(62, 39, 35, 0.15)',
+                        'cute': '0 8px 0px #3E2723', /* 캐릭터 느낌의 일러스트 그림자 */
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="selection:bg-brandChoco selection:text-white">
+
+    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-4 border-brandDark py-3 px-4 md:px-8 transition-all">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <!-- Cute Gummy Bear Logo Badge in Chocolate Theme -->
+                <div class="w-11 h-11 rounded-2xl bg-brandChoco flex items-center justify-center text-white border-2 border-brandDark shadow-[3px_3px_0px_#3E2723] transition-transform group-hover:rotate-12">
+                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M7 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-5 4c-2.2 0-4 1.8-4 4s1.8 4 4 4 4-1.8 4-4-1.8-4-4-4zm-2 4.5c0-.3.2-.5.5-.5h3c.3 0 .5.2.5.5s-.2.5-.5.5h-3c-.3 0-.5-.2-.5-.5z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-title text-xl font-bold text-brandDark block tracking-tight">Süßes Archiv</span>
+                    <span class="text-[10px] text-brandCaramel tracking-widest font-black uppercase -mt-1 block">독일 단맛 보물지도</span>
+                </div>
+            </a>
+
+            <!-- Menu Links -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#about" class="text-brandDark/80 hover:text-brandChoco font-bold transition-colors">소개</a>
+                <a href="#training-camp" class="text-brandDark/80 hover:text-brandChoco font-bold transition-colors">탐정 훈련소</a>
+                <a href="#map-section" class="text-brandDark/80 hover:text-brandChoco font-bold transition-colors">간식 지도</a>
+                <a href="#comments-section" class="text-brandDark/80 hover:text-brandChoco font-bold transition-colors">탐정 수다방</a>
+            </div>
+
+            <!-- Action Area / Basket Trigger -->
+            <div class="flex items-center gap-3">
+                <button onclick="toggleCart()" class="relative flex items-center gap-2 bg-brandChoco text-white px-5 py-2.5 rounded-full font-title text-sm hover:scale-105 transition-all border-2 border-brandDark shadow-[4px_4px_0px_#3E2723] hover:shadow-[2px_2px_0px_#3E2723] hover:translate-x-[2px] hover:translate-y-[2px]">
+                    <i class="fa-solid fa-cookie-bite"></i>
+                    <span>털어올 바구니</span>
+                    <span id="cart-badge" class="absolute -top-2 -right-1 bg-red-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-brandDark scale-0 transition-transform duration-300">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative overflow-hidden pt-16 pb-24 lg:pt-24 lg:pb-36 bg-gradient-to-b from-brandYellow/40 via-[#FFF4D4]/30 to-brandCream px-4 border-b-4 border-brandDark">
+        <!-- Floating decorative elements -->
+        <div class="absolute top-8 left-[5%] text-4.5xl animate-float-sweet" style="animation-duration: 3.5s;">🍫</div>
+        <div class="absolute top-20 left-[20%] text-4xl animate-float-sweet" style="animation-duration: 4.2s;">🍩</div>
+        <div class="absolute top-24 right-[12%] text-4.5xl animate-float-sweet" style="animation-duration: 4.8s;">🥨</div>
+        <div class="absolute top-8 right-[25%] text-4xl animate-float-sweet" style="animation-duration: 3.9s;">🧁</div>
+        <div class="absolute bottom-12 left-[12%] text-3.5xl animate-float-sweet" style="animation-duration: 5.2s;">🍪</div>
+        <div class="absolute bottom-20 left-[28%] text-4.5xl animate-float-sweet" style="animation-duration: 4.5s;">🍬</div>
+        <div class="absolute bottom-24 right-[8%] text-4.5xl animate-float-sweet" style="animation-duration: 4s;">🍭</div>
+        <div class="absolute bottom-10 right-[22%] text-5xl animate-float-sweet" style="animation-duration: 5.5s;">🍧</div>
+        <div class="absolute top-1/2 left-[3%] text-3.5xl opacity-80 animate-float-sweet" style="animation-duration: 6s;">🥞</div>
+        <div class="absolute top-1/3 right-[3%] text-4xl opacity-80 animate-float-sweet" style="animation-duration: 5s;">🍨</div>
+
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            
+            <!-- Left Grid: Text Content -->
+            <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                <!-- German Flag Badge -->
+                <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brandChoco/10 text-brandChoco text-xs font-bold tracking-wide border-2 border-brandChoco">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-600 animate-ping"></span>
+                    🧸 젤리곰 추천 마트 탐정단
+                </span>
+
+                <!-- Main Catchphrase -->
+                <h1 class="font-title text-4xl md:text-5xl lg:text-6xl font-bold text-brandDark leading-[1.2] tracking-tight">
+                    하리보가 <span class="text-brandChoco underline decoration-wavy decoration-[#8D6E63] underline-offset-8">전부공? 아님곰!</span> <br>
+                    <span class="text-2xl md:text-3xl lg:text-4.5xl text-brandDark/90 block mt-2 font-normal">유경험자가 쏙쏙 털어온 독일 현지 찐-맛도리 사전 📖</span>
+                </h1>
+
+                <p class="text-base md:text-lg text-brandDark/70 font-semibold max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    블로그 광고에 낚여서 흔한 대량구매 젤리만 캐리어에 담으셨나요?<br>
+                    유학생들이 조용히 공유하던 알디, REWE, dm, Kaufland 마트 구석구석 숨어있는 고퀄리티 단맛 지도를 털어보세요!
+                </p>
+
+                <!-- CTA Trigger Buttons -->
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start items-center gap-4 pt-2">
+                    <a href="#map-section" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-brandChoco text-white font-title text-lg hover:scale-105 active:scale-95 transition-all border-3 border-brandDark shadow-[6px_6px_0px_#3E2723] flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        <span>독일 마트 털러 가기!</span>
+                    </a>
+                    <a href="#training-camp" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white text-brandDark font-title text-lg hover:bg-brandYellow transition-all border-3 border-brandDark shadow-[6px_6px_0px_#3E2723] flex items-center justify-center gap-2">
+                        <span>초보 탐정 훈련소 가기 ✨</span>
+                        <i class="fa-solid fa-arrow-down animate-bounce"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Grid: Super Cute SVG Mascots Panel -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
+                <!-- Dialogue Bubble -->
+                <div class="bg-white border-4 border-brandDark rounded-3xl p-4 shadow-[4px_4px_0px_#3E2723] max-w-[280px] mb-4 relative animate-bubble">
+                    <p class="text-xs font-bold text-brandDark text-center leading-relaxed">
+                        "하리보가 전부에요? 놉-!<br>찐 초코와 맛도리가 가득하다구요 🍫✨"
+                    </p>
+                    <!-- Speech Bubble Tail -->
+                    <div class="absolute bottom-[-16px] left-1/2 -translate-x-1/2 w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[16px] border-t-brandDark"></div>
+                    <div class="absolute bottom-[-10px] left-1/2 -translate-x-1/2 w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[12px] border-t-white"></div>
+                </div>
+
+                <!-- Cute Gummy Bear Mascot SVG holding German Flag -->
+                <div class="w-56 h-56 animate-float-bear relative">
+                    <svg class="w-full h-full filter drop-shadow-[0_8px_15px_rgba(255,190,0,0.5)]" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Ears -->
+                        <circle cx="65" cy="55" r="28" fill="#FFC107" stroke="#3E2723" stroke-width="6"/>
+                        <circle cx="65" cy="55" r="14" fill="#FF8F00" />
+                        <circle cx="135" cy="55" r="28" fill="#FFC107" stroke="#3E2723" stroke-width="6"/>
+                        <circle cx="135" cy="55" r="14" fill="#FF8F00" />
+                        
+                        <!-- Flagpole (going behind the left hand) -->
+                        <line x1="38" y1="20" x2="38" y2="135" stroke="#3E2723" stroke-width="6" stroke-linecap="round"/>
+                        <circle cx="38" cy="18" r="5" fill="#FFB300" stroke="#3E2723" stroke-width="3"/>
+                        
+                        <!-- German Flag (attached to flagpole) -->
+                        <g transform="rotate(-6, 38, 20)">
+                            <!-- Black Strip -->
+                            <rect x="41" y="21" width="40" height="9" fill="#000000" stroke="#3E2723" stroke-width="2.5"/>
+                            <!-- Red Strip -->
+                            <rect x="41" y="30" width="40" height="9" fill="#D32F2F" stroke="#3E2723" stroke-width="2.5"/>
+                            <!-- Gold Strip -->
+                            <rect x="41" y="39" width="40" height="9" fill="#FFCC00" stroke="#3E2723" stroke-width="2.5"/>
+                        </g>
+
+                        <!-- Arms/Paws -->
+                        <!-- Left arm holding flagpole -->
+                        <rect x="23" y="100" width="35" height="35" rx="15" fill="#FFC107" stroke="#3E2723" stroke-width="6" transform="rotate(-15, 40.5, 117.5)"/>
+                        <rect x="140" y="100" width="35" height="35" rx="15" fill="#FFC107" stroke="#3E2723" stroke-width="6" transform="rotate(15, 157.5, 117.5)"/>
+                        <!-- Feet -->
+                        <ellipse cx="65" cy="165" rx="25" ry="20" fill="#FFC107" stroke="#3E2723" stroke-width="6"/>
+                        <ellipse cx="135" cy="165" rx="25" ry="20" fill="#FFC107" stroke="#3E2723" stroke-width="6"/>
+                        <!-- Main Body -->
+                        <rect x="45" y="85" width="110" height="85" rx="42" fill="#FFB300" stroke="#3E2723" stroke-width="6" />
+                        <!-- Head -->
+                        <circle cx="100" cy="90" r="48" fill="#FFC107" stroke="#3E2723" stroke-width="6" />
+                        <!-- Cheeks -->
+                        <ellipse cx="70" cy="105" rx="10" ry="7" fill="#FF8F00" opacity="0.6"/>
+                        <ellipse cx="130" cy="105" rx="10" ry="7" fill="#FF8F00" opacity="0.6"/>
+                        <!-- Eyes -->
+                        <circle cx="82" cy="85" r="6" fill="#3E2723"/>
+                        <circle cx="80" cy="83" r="2" fill="#FFFFFF"/>
+                        <circle cx="118" cy="85" r="6" fill="#3E2723"/>
+                        <circle cx="120" cy="83" r="2" fill="#FFFFFF"/>
+                        <!-- Snout -->
+                        <ellipse cx="100" cy="102" rx="16" ry="12" fill="#FFFDF9" stroke="#3E2723" stroke-width="4"/>
+                        <!-- Cute Smile/Nose -->
+                        <polygon points="100,95 94,101 106,101" fill="#3E2723"/>
+                        <path d="M 94,105 Q 100,111 106,105" fill="none" stroke="#3E2723" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Bow Tie -->
+                        <path d="M 85,126 L 100,131 L 115,126 L 115,138 L 100,133 L 85,138 Z" fill="#E53935" stroke="#3E2723" stroke-width="4"/>
+                        <circle cx="100" cy="132" r="6" fill="#D32F2F" stroke="#3E2723" stroke-width="3"/>
+                    </svg>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white px-4 border-b-4 border-brandDark relative overflow-hidden">
+        <!-- Background floating sweets for chocolate visual boost -->
+        <div class="absolute top-12 right-[8%] text-5xl opacity-20 animate-float-sweet" style="animation-duration: 5s;">🍩</div>
+        <div class="absolute bottom-12 left-[4%] text-5xl opacity-25 animate-float-sweet" style="animation-duration: 6.2s;">🍫</div>
+        <div class="absolute top-1/2 left-[2%] text-4xl opacity-15 animate-float-sweet" style="animation-duration: 4.8s;">🧁</div>
+
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-brandChoco font-title text-sm tracking-widest uppercase block mb-2">🎁 독일 마트를 탈탈 터는 법</span>
+                <h2 class="font-title text-3xl md:text-4xl font-bold text-brandDark">왜 하필 독일 '마트' 간식일까?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <!-- Text Area -->
+                <div class="space-y-6">
+                    <h3 class="font-title text-2xl font-bold text-brandDark leading-snug">
+                        독일은 알고 보면 단맛 가성비 미쳤음.. 🥨
+                    </h3>
+                    <p class="text-gray-600 leading-relaxed font-semibold text-sm md:text-base">
+                        유럽 전역에서도 장바구니 물가 저렴하기로 유명한 독일! 특히 대기업 브랜드 부럽지 않은 퀄리티의 마트 PB 상품들이 단돈 1~2유로대에 쏟아져 나온다는 사실을 알고 계셨나요?
+                    </p>
+                    <p class="text-gray-600 leading-relaxed font-semibold text-sm md:text-base">
+                        유학생들 단톡방에서 암암리에(?) 대물림되던 진짜 알짜배기 디저트 녀석들만 정성껏 큐레이션해 두었어요. 지갑 지키면서 달달함은 한도 초과할 시간입니다!
+                    </p>
+                    
+                    <div class="pt-4 flex gap-4">
+                        <div class="bg-brandYellow p-4 rounded-2xl border-3 border-brandDark shadow-[3px_3px_0px_#3E2723]">
+                            <span class="block font-title text-2xl font-bold text-brandChoco">평균 1.5유로대</span>
+                            <span class="text-[11px] text-brandDark font-bold">지갑 사정 걱정 없이 카트 쓸어담기</span>
+                        </div>
+                        <div class="bg-brandMint p-4 rounded-2xl border-3 border-brandDark shadow-[3px_3px_0px_#3E2723]">
+                            <span class="block font-title text-2xl font-bold text-brandDark">100% 찐내돈내산</span>
+                            <span class="text-[11px] text-brandDark font-bold">유경험자 필터링 통과한 목록</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cute Chocolate Mascot Card -->
+                <div class="relative bg-gradient-to-tr from-brandYellow to-brandChoco/20 rounded-3xl p-8 aspect-square flex flex-col justify-between overflow-hidden border-4 border-brandDark shadow-sweet">
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-white/20 rounded-full blur-2xl"></div>
+                    
+                    <!-- Chocolate Character Drawing SVG -->
+                    <div class="absolute top-1/4 right-6 w-32 h-32 animate-character-bounce opacity-90">
+                        <svg class="w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Choco wrapper -->
+                            <rect x="25" y="20" width="50" height="65" rx="8" fill="#5D4037" stroke="#3E2723" stroke-width="4"/>
+                            <!-- Inner Choco blocks -->
+                            <rect x="35" y="30" width="12" height="15" rx="3" fill="#3E2723" />
+                            <rect x="53" y="30" width="12" height="15" rx="3" fill="#3E2723" />
+                            <rect x="35" y="52" width="12" height="15" rx="3" fill="#3E2723" />
+                            <rect x="53" y="52" width="12" height="15" rx="3" fill="#3E2723" />
+                            <!-- Foil wrapper torn -->
+                            <path d="M 23,45 L 40,40 L 48,46 L 55,42 L 77,45 L 77,87 L 23,87 Z" fill="#CFD8DC" stroke="#3E2723" stroke-width="4" />
+                            <path d="M 23,55 L 35,52 L 45,58 L 58,54 L 77,55 L 77,87 L 23,87 Z" fill="#E53935" stroke="#3E2723" stroke-width="4" />
+                            <!-- Happy Face -->
+                            <circle cx="43" cy="70" r="3" fill="#FFFFFF"/>
+                            <circle cx="57" cy="70" r="3" fill="#FFFFFF"/>
+                            <ellipse cx="38" cy="73" rx="3" ry="2" fill="#FF8A80" />
+                            <ellipse cx="62" cy="73" rx="3" ry="2" fill="#FF8A80" />
+                            <path d="M 47,74 Q 50,77 53,74" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <div class="bg-white/95 border-3 border-brandDark p-4 rounded-2xl shadow-[4px_4px_0px_#3E2723] self-start z-10 max-w-[220px]">
+                        <span class="text-[10px] font-bold text-brandChoco uppercase tracking-wider">Moser Roth</span>
+                        <h4 class="font-title text-base text-brandDark">🍫 가성비 끝판왕 다크초코</h4>
+                        <p class="text-xs text-gray-500 mt-1">현지인들이 에스프레소 마실 때 무조건 꺼내는 애착 초코!</p>
+                    </div>
+
+                    <div class="bg-brandDark text-white p-4 rounded-2xl border-2 border-white self-end max-w-xs z-10 shadow-lg">
+                        <p class="text-xs font-semibold italic">"아.. 한국 올 때 한 캐리어 가득 쟁여왔어야 했는데 후회 중 🤤"</p>
+                        <span class="text-[10px] block text-brandCaramel font-bold mt-2 text-right">- 디저트 탐험단 민지</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Training Camp (MBTI & Survival Guide) Section -->
+    <section id="training-camp" class="py-16 bg-brandYellow/30 px-4 border-b-4 border-brandDark relative">
+        <div class="max-w-4xl mx-auto text-center space-y-8">
+            <div class="space-y-2">
+                <span class="text-brandChoco font-title text-sm tracking-widest uppercase block">🎪 DETECTIVE TRAINING CAMP</span>
+                <h2 class="font-title text-3xl md:text-4xl font-bold text-brandDark">마트 가기 전 필수! 초보 탐정단 훈련소</h2>
+                <p class="text-gray-500 font-semibold max-w-xl mx-auto text-sm">독일 마트에서 어리버리 타다 기 빨리지 마세요! 생존 지식과 입맛 맞춤 저격 솔루션 대방출!</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+                <!-- Card 1: Survival Guide -->
+                <div class="bg-white p-6 rounded-3xl border-4 border-brandDark shadow-[6px_6px_0px_#3E2723] text-left space-y-4 hover:translate-y-[-4px] transition-transform">
+                    <div class="text-4xl">🎒</div>
+                    <h3 class="font-title text-lg text-brandDark">독일 마트 서바이벌 가이드</h3>
+                    <p class="text-xs text-gray-500 font-semibold leading-relaxed">
+                        일요일엔 진짜 다 닫는다고?! 공병 환급 보증금(Pfand) 받는 비법과 미친 속도의 카운터 생존 지침서.
+                    </p>
+                    <button onclick="openSurvivalModal()" class="px-5 py-2.5 rounded-xl bg-brandChoco text-white font-title text-xs hover:bg-brandDark transition-colors border-2 border-brandDark shadow-[3px_3px_0px_#3E2723]">
+                        꿀팁 벼락치기하기 ⚡
+                    </button>
+                </div>
+
+                <!-- Card 2: MBTI Test -->
+                <div class="bg-white p-6 rounded-3xl border-4 border-brandDark shadow-[6px_6px_0px_#3E2723] text-left space-y-4 hover:translate-y-[-4px] transition-transform">
+                    <div class="text-4xl">🧪</div>
+                    <h3 class="font-title text-lg text-brandDark">내 취향 디저트 MBTI 테스트</h3>
+                    <p class="text-xs text-gray-500 font-semibold leading-relaxed">
+                        3초 컷 뽀짝 질문들로 당 수치와 식감 취향 전격 해부! 내 운명에 딱 걸려든 독일 간식 추천받기.
+                    </p>
+                    <button onclick="openMbtiModal()" class="px-5 py-2.5 rounded-xl bg-brandOrange text-white font-title text-xs hover:bg-brandOrange/90 transition-colors border-2 border-brandDark shadow-[3px_3px_0px_#3E2723]">
+                        내 운명템 진단하기 🍬
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strengths Section -->
+    <section id="strengths" class="py-20 bg-brandCream px-4 border-b-4 border-brandDark relative">
+        <div class="absolute top-[10%] left-[5%] text-4xl opacity-20 animate-float-sweet" style="animation-duration: 4s;">🍩</div>
+        <div class="absolute bottom-[10%] right-[5%] text-4.5xl opacity-20 animate-float-sweet" style="animation-duration: 5.4s;">🍪</div>
+
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-brandChoco font-title text-sm tracking-widest uppercase block mb-2">🎈 Our Special Weapon</span>
+                <h2 class="font-title text-3xl md:text-4xl font-bold text-brandDark">덕후들을 위한 3대 핵심 치트키</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white p-8 rounded-3xl border-4 border-brandDark hover-bounce shadow-sweet hover:shadow-cute transition-all relative overflow-hidden">
+                    <div class="w-14 h-14 rounded-2xl bg-brandChoco/10 border-3 border-brandDark flex items-center justify-center text-brandChoco text-2xl mb-6">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3 class="font-title text-lg font-bold text-brandDark mb-3">1. 탭하는 재미, 독일 보물지도</h3>
+                    <p class="text-gray-500 font-semibold leading-relaxed text-sm">
+                        실제 독일 지형을 형상화한 인터랙티브 지도판! 마트별 핀을 가볍게 탭하면 숨겨져 있던 달콤 디저트가 스르륵 펼쳐져요.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-8 rounded-3xl border-4 border-brandDark hover-bounce shadow-sweet hover:shadow-cute transition-all relative overflow-hidden">
+                    <div class="w-14 h-14 rounded-2xl bg-brandChoco/10 border-3 border-brandDark flex items-center justify-center text-brandChoco text-2xl mb-6">
+                        <i class="fa-solid fa-cookie-bite"></i>
+                    </div>
+                    <h3 class="font-title text-lg font-bold text-brandDark mb-3">2. 4대 메이저 마트 완벽 격파</h3>
+                    <p class="text-gray-500 font-semibold leading-relaxed text-sm">
+                        알디(ALDI), 레베(REWE), 드럭스토어 dm부터 초대형 몰 카우플란트(Kaufland)까지 쏙쏙 엄선해 정리 완료!
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-8 rounded-3xl border-4 border-brandDark hover-bounce shadow-sweet hover:shadow-cute transition-all relative overflow-hidden">
+                    <div class="w-14 h-14 rounded-2xl bg-brandChoco/10 border-3 border-brandDark flex items-center justify-center text-brandChoco text-2xl mb-6">
+                        <i class="fa-solid fa-chart-bar"></i>
+                    </div>
+                    <h3 class="font-title text-lg font-bold text-brandDark mb-3">3. 당도/식감 실시간 브리핑</h3>
+                    <p class="text-gray-500 font-semibold leading-relaxed text-sm">
+                        "너무 달면 어쩌지?" 고민 ㄴㄴ! 단맛, 신맛, 바삭함 지수를 귀여운 프로그레스 바로 한눈에 비교해 보고 구매각 잡으세요.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Map Section -->
+    <section id="map-section" class="py-20 bg-white px-4 border-b-4 border-brandDark">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-brandChoco font-title text-sm tracking-widest uppercase block mb-2">🗺️ Interactive Sweet Map</span>
+                <h2 class="font-title text-3xl md:text-4xl font-bold text-brandDark flex items-center justify-center gap-2 flex-wrap">
+                    <span>독일 마트 털기 지도</span>
+                    <!-- Beautiful micro German Flag Badge -->
+                    <span class="inline-flex border-2 border-brandDark rounded overflow-hidden h-6 w-9 shadow-sm transform -rotate-3 hover:rotate-3 transition-transform">
+                        <span class="w-full flex flex-col h-full">
+                            <span class="bg-black h-1/3"></span>
+                            <span class="bg-[#D32F2F] h-1/3"></span>
+                            <span class="bg-[#FFCC00] h-1/3"></span>
+                        </span>
+                    </span>
+                </h2>
+                <p class="text-gray-500 font-semibold mt-2 text-sm md:text-base">궁금한 마트 핀을 탭해서 나만의 인생 디저트를 바구니에 쓸어 담아볼까요? 🛍️</p>
+            </div>
+
+            <!-- Main Interactive Display Block -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Left: German Map Widget with SVG outline and flag backdrop -->
+                <div class="lg:col-span-5 bg-brandCream rounded-3xl p-6 border-4 border-brandDark shadow-inner relative flex flex-col items-center">
+                    <h3 class="font-title text-base font-bold text-brandDark mb-4 text-center flex items-center justify-center gap-2">
+                        <span>🧭 탐정단 보물 지도판</span>
+                    </h3>
+                    
+                    <!-- Geographically accurate SVG Map of Germany with Flag Fill -->
+                    <div class="relative w-full max-w-[340px] aspect-[3/4]">
+                        <svg class="w-full h-full drop-shadow-[5px_5px_0px_#3E2723]" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <clipPath id="germany-map-clip">
+                                    <path d="M 110,35 L 135,15 L 142,15 L 145,35 L 175,32 L 180,48 L 215,40 L 235,55 L 260,52 L 252,80 L 265,115 L 255,145 L 270,175 L 250,225 L 262,250 L 230,285 L 225,315 L 238,340 L 195,355 L 172,385 L 148,375 L 125,380 L 105,365 L 110,335 L 95,315 L 100,275 L 80,265 L 85,230 L 65,220 L 72,185 L 60,150 L 68,110 L 95,105 L 90,75 L 110,55 Z" />
+                                </clipPath>
+                            </defs>
+                            
+                            <!-- German Flag Background Inside Map -->
+                            <g clip-path="url(#germany-map-clip)" opacity="0.35">
+                                <rect x="0" y="0" width="300" height="133.3" fill="#000000" />
+                                <rect x="0" y="133.3" width="300" height="133.3" fill="#D32F2F" />
+                                <rect x="0" y="266.6" width="300" height="133.4" fill="#FFCC00" />
+                            </g>
+                            
+                            <!-- Bold Border Outline -->
+                            <path d="M 110,35 L 135,15 L 142,15 L 145,35 L 175,32 L 180,48 L 215,40 L 235,55 L 260,52 L 252,80 L 265,115 L 255,145 L 270,175 L 250,225 L 262,250 L 230,285 L 225,315 L 238,340 L 195,355 L 172,385 L 148,375 L 125,380 L 105,365 L 110,335 L 95,315 L 100,275 L 80,265 L 85,230 L 65,220 L 72,185 L 60,150 L 68,110 L 95,105 L 90,75 L 110,55 Z" 
+                                  fill="none" stroke="#3E2723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+
+                        <!-- ALDI Pin -->
+                        <button onclick="selectMarket('aldi')" id="pin-aldi" class="absolute top-[35%] left-[30%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group focus:outline-none">
+                            <div class="w-10 h-10 rounded-full bg-[#001c47] border-2 border-brandDark flex items-center justify-center shadow-md transition-transform hover:scale-125 hover:z-20 pin-active duration-200">
+                                <span class="text-white font-title text-[9px]">ALDI</span>
+                            </div>
+                            <span class="mt-1 bg-brandDark text-white text-[9px] font-bold px-1.5 py-0.5 rounded shadow-[2px_2px_0px_#111] whitespace-nowrap opacity-90 group-hover:opacity-100">알디</span>
+                        </button>
+
+                        <!-- REWE Pin -->
+                        <button onclick="selectMarket('rewe')" id="pin-rewe" class="absolute top-[22%] left-[65%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group focus:outline-none">
+                            <div class="w-10 h-10 rounded-full bg-[#cc0000] border-2 border-brandDark flex items-center justify-center shadow-md transition-transform hover:scale-125 hover:z-20 duration-200">
+                                <span class="text-white font-title text-[8px]">REWE</span>
+                            </div>
+                            <span class="mt-1 bg-brandDark text-white text-[9px] font-bold px-1.5 py-0.5 rounded shadow-[2px_2px_0px_#111] whitespace-nowrap opacity-90 group-hover:opacity-100">레베</span>
+                        </button>
+
+                        <!-- dm Pin -->
+                        <button onclick="selectMarket('dm')" id="pin-dm" class="absolute top-[65%] left-[50%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group focus:outline-none">
+                            <div class="w-10 h-10 rounded-full bg-[#1b3061] border-2 border-brandDark flex items-center justify-center shadow-md transition-transform hover:scale-125 hover:z-20 duration-200">
+                                <span class="text-white font-title text-[9px]">dm</span>
+                            </div>
+                            <span class="mt-1 bg-brandDark text-white text-[9px] font-bold px-1.5 py-0.5 rounded shadow-[2px_2px_0px_#111] whitespace-nowrap opacity-90 group-hover:opacity-100">디엠</span>
+                        </button>
+
+                        <!-- EDEKA Pin -->
+                        <button onclick="selectMarket('edeka')" id="pin-edeka" class="absolute top-[50%] left-[25%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group focus:outline-none">
+                            <div class="w-10 h-10 rounded-full bg-[#004e9c] border-2 border-brandDark flex items-center justify-center shadow-md transition-transform hover:scale-125 hover:z-20 duration-200">
+                                <span class="text-[#ffed00] font-title text-[8px]">EDEKA</span>
+                            </div>
+                            <span class="mt-1 bg-brandDark text-white text-[9px] font-bold px-1.5 py-0.5 rounded shadow-[2px_2px_0px_#111] whitespace-nowrap opacity-90 group-hover:opacity-100">에데카</span>
+                        </button>
+
+                        <!-- LIDL Pin -->
+                        <button onclick="selectMarket('lidl')" id="pin-lidl" class="absolute top-[45%] left-[65%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group focus:outline-none">
+                            <div class="w-10 h-10 rounded-full bg-[#0050aa] border-2 border-[#ffcc00] flex items-center justify-center shadow-md transition-transform hover:scale-125 hover:z-20 duration-200">
+                                <span class="text-[#ffcc00] font-title text-[9px]">LIDL</span>
+                            </div>
+                            <span class="mt-1 bg-brandDark text-white text-[9px] font-bold px-1.5 py-0.5 rounded shadow-[2px_2px_0px_#111] whitespace-nowrap opacity-90 group-hover:opacity-100">리들</span>
+                        </button>
+
+                        <!-- Kaufland Pin -->
+                        <button onclick="selectMarket('kaufland')" id="pin-kaufland" class="absolute top-[72%] left-[60%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group focus:outline-none">
+                            <div class="w-10 h-10 rounded-full bg-[#e2001a] border-2 border-brandDark flex items-center justify-center shadow-md transition-transform hover:scale-125 hover:z-20 duration-200">
+                                <span class="text-white font-title text-[7px] leading-none">Kaufland</span>
+                            </div>
+                            <span class="mt-1 bg-brandDark text-white text-[9px] font-bold px-1.5 py-0.5 rounded shadow-[2px_2px_0px_#111] whitespace-nowrap opacity-90 group-hover:opacity-100">카우플란트</span>
+                        </button>
+                    </div>
+
+                    <!-- Fast Tabs with Choco Aesthetic -->
+                    <div class="w-full mt-6 flex flex-wrap justify-center gap-2">
+                        <button onclick="selectMarket('aldi')" id="tab-aldi" class="market-tab px-3.5 py-2 rounded-2xl text-center text-xs font-title transition-all bg-brandChoco text-white border-2 border-brandDark shadow-[3px_3px_0px_#3E2723]">ALDI</button>
+                        <button onclick="selectMarket('rewe')" id="tab-rewe" class="market-tab px-3.5 py-2 rounded-2xl text-center text-xs font-title transition-all bg-white text-brandDark hover:bg-brandChoco/10 border-2 border-brandDark shadow-[3px_3px_0px_#3E2723]">REWE</button>
+                        <button onclick="selectMarket('dm')" id="tab-dm" class="market-tab px-3.5 py-2 rounded-2xl text-center text-xs font-title transition-all bg-white text-brandDark hover:bg-brandChoco/10 border-2 border-brandDark shadow-[3px_3px_0px_#3E2723]">dm</button>
+                        <button onclick="selectMarket('edeka')" id="tab-edeka" class="market-tab px-3.5 py-2 rounded-2xl text-center text-xs font-title transition-all bg-white text-brandDark hover:bg-brandChoco/10 border-2 border-brandDark shadow-[3px_3px_0px_#3E2723]">EDEKA</button>
+                        <button onclick="selectMarket('lidl')" id="tab-lidl" class="market-tab px-3.5 py-2 rounded-2xl text-center text-xs font-title transition-all bg-white text-brandDark hover:bg-brandChoco/10 border-2 border-brandDark shadow-[3px_3px_0px_#3E2723]">LIDL</button>
+                        <button onclick="selectMarket('kaufland')" id="tab-kaufland" class="market-tab px-3.5 py-2 rounded-2xl text-center text-xs font-title transition-all bg-white text-brandDark hover:bg-brandChoco/10 border-2 border-brandDark shadow-[3px_3px_0px_#3E2723]">KAUFLAND</button>
+                    </div>
+                </div>
+
+                <!-- Right: Content Display & Categorized Grid -->
+                <div class="lg:col-span-7">
+                    <!-- Filters Grid (Choco Themed Tabs) -->
+                    <div class="flex flex-wrap items-center gap-2 mb-6">
+                        <span class="text-xs font-bold text-brandDark/50 mr-2">카테고리:</span>
+                        <button onclick="filterCategory('all')" id="cat-all" class="cat-btn px-4 py-2 rounded-full text-xs font-title bg-brandChoco text-white border-2 border-brandDark shadow-[2px_2px_0px_#3E2723] transition-all">전체보기 🎈</button>
+                        <button onclick="filterCategory('chocolate')" id="cat-chocolate" class="cat-btn px-4 py-2 rounded-full text-xs font-title bg-white text-brandDark hover:bg-gray-100 border-2 border-brandDark shadow-[2px_2px_0px_#3E2723] transition-all">🍫 초코</button>
+                        <button onclick="filterCategory('gummy')" id="cat-gummy" class="cat-btn px-4 py-2 rounded-full text-xs font-title bg-white text-brandDark hover:bg-gray-100 border-2 border-brandDark shadow-[2px_2px_0px_#3E2723] transition-all">🍇 젤리</button>
+                        <button onclick="filterCategory('biscuit')" id="cat-biscuit" class="cat-btn px-4 py-2 rounded-full text-xs font-title bg-white text-brandDark hover:bg-gray-100 border-2 border-brandDark shadow-[2px_2px_0px_#3E2723] transition-all">🍪 과자</button>
+                        <button onclick="filterCategory('icecream')" id="cat-icecream" class="cat-btn px-4 py-2 rounded-full text-xs font-title bg-white text-brandDark hover:bg-gray-100 border-2 border-brandDark shadow-[2px_2px_0px_#3E2723] transition-all">🍦 아킴</button>
+                        <button onclick="filterCategory('bakery')" id="cat-bakery" class="cat-btn px-4 py-2 rounded-full text-xs font-title bg-white text-brandDark hover:bg-gray-100 border-2 border-brandDark shadow-[2px_2px_0px_#3E2723] transition-all">🍩 빵코너</button>
+                    </div>
+
+                    <!-- Cards Container -->
+                    <div id="sweets-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6 min-h-[400px]">
+                        <!-- JS Dynamic insertion -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sweet Detail Modal -->
+    <div id="detail-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brandDark/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl transform scale-95 transition-transform duration-300 relative border-4 border-brandDark">
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-brandCream text-brandDark flex items-center justify-center hover:bg-brandChoco hover:text-white border-2 border-brandDark transition-all shadow-md z-10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-hero-bg" class="h-44 flex items-end justify-center relative overflow-hidden bg-gradient-to-br from-brandYellow to-brandChoco/40">
+                <div class="absolute -bottom-8 left-0 right-0 h-16 bg-white rounded-t-[100%] border-t-2 border-brandDark"></div>
+                <div id="modal-emoji" class="text-7xl mb-2 drop-shadow-md z-10 transform translate-y-2 animate-character-bounce">🍫</div>
+            </div>
+            <div class="p-6 pt-2">
+                <div class="flex items-center gap-2 mb-2">
+                    <span id="modal-market-badge" class="px-2.5 py-1 text-[10px] font-title rounded-lg border-2 border-brandDark bg-brandDark text-white">ALDI</span>
+                    <span id="modal-category-badge" class="px-2.5 py-1 text-[10px] font-title rounded-lg border-2 border-brandDark bg-brandChoco/15 text-brandChoco">초콜릿</span>
+                </div>
+                <h3 id="modal-title" class="font-title text-2xl font-bold text-brandDark">Moser Roth Edel Bitter</h3>
+                <p id="modal-brand" class="text-xs text-brandDark/60 font-semibold mb-4">제조사: Moser Roth</p>
+                <div class="bg-brandYellow/50 border-3 border-brandDark rounded-2xl p-4 mb-5 shadow-[3px_3px_0px_#3E2723]">
+                    <div class="flex gap-2 items-center mb-1 text-brandChoco text-sm">
+                        <i class="fa-solid fa-comment-dots"></i>
+                        <span class="font-title text-xs text-brandDark">유경험자의 찐-시식평</span>
+                    </div>
+                    <p id="modal-review" class="text-brandDark font-semibold text-sm leading-relaxed">"가성비가 진짜 사기 수준입니다..."</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div class="bg-brandCream p-3 rounded-xl border-2 border-brandDark shadow-[2px_2px_0px_#3E2723]">
+                        <span class="block text-[9px] text-gray-400 font-bold uppercase mb-0.5">현지 마트 예상가</span>
+                        <div class="flex items-baseline gap-1">
+                            <span id="modal-price" class="font-title text-lg font-bold text-brandChoco">€1.49</span>
+                            <span id="modal-krw-price" class="text-[10px] text-gray-500 font-bold">(약 2,200원)</span>
+                        </div>
+                    </div>
+                    <div class="bg-brandCream p-3 rounded-xl border-2 border-brandDark shadow-[2px_2px_0px_#3E2723]">
+                        <span class="block text-[9px] text-gray-400 font-bold uppercase mb-0.5">추천 타입</span>
+                        <span id="modal-target-rec" class="text-[10px] text-brandDark font-bold flex items-center gap-1 mt-1">
+                            <i class="fa-solid fa-gift text-brandChoco"></i> 선물로 완벽하곰!
+                        </span>
+                    </div>
+                </div>
+                <div class="space-y-3 mb-6">
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-brandDark mb-1">
+                            <span>달달함 (Sweetness) 🍯</span>
+                            <span id="modal-val-sweet">3 / 5</span>
+                        </div>
+                        <div class="w-full bg-brandCream border-2 border-brandDark h-3.5 rounded-full p-[2px] overflow-hidden">
+                            <div id="modal-bar-sweet" class="bg-[#5D4037] h-full rounded-full transition-all duration-500" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-brandDark mb-1">
+                            <span>새콤함 (Sourness) 🍋</span>
+                            <span id="modal-val-sour">1 / 5</span>
+                        </div>
+                        <div class="w-full bg-brandCream border-2 border-brandDark h-3.5 rounded-full p-[2px] overflow-hidden">
+                            <div id="modal-bar-sour" class="bg-yellow-400 h-full rounded-full transition-all duration-500" style="width: 20%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-brandDark mb-1">
+                            <span>바삭함/식감 (Texture) 🍪</span>
+                            <span id="modal-val-crunch">2 / 5</span>
+                        </div>
+                        <div class="w-full bg-brandCream border-2 border-brandDark h-3.5 rounded-full p-[2px] overflow-hidden">
+                            <div id="modal-bar-crunch" class="bg-[#8D6E63] h-full rounded-full transition-all duration-500" style="width: 40%"></div>
+                        </div>
+                    </div>
+                </div>
+                <button id="modal-add-btn" class="w-full py-4 rounded-2xl bg-brandChoco text-white font-title text-base hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 border-3 border-brandDark shadow-[4px_4px_0px_#3E2723]">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    <span>이거 바구니에 일단 저장! ✨</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Survival Guide Modal -->
+    <div id="survival-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brandDark/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl transform scale-95 transition-transform duration-300 relative border-4 border-brandDark p-6">
+            <button onclick="closeSurvivalModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-brandCream text-brandDark flex items-center justify-center hover:bg-brandChoco hover:text-white border-2 border-brandDark transition-all shadow-md">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center space-y-2 mb-6">
+                <div class="text-5xl animate-character-bounce">🎒</div>
+                <h3 class="font-title text-2xl text-brandDark">독일 마트 생존 에티켓 5계명</h3>
+                <p class="text-xs text-gray-400 font-bold">마트 캐셔 앞에 당당하게 서는 꿀팁 모음집</p>
+            </div>
+            <div class="space-y-4">
+                <div class="p-4 bg-brandYellow/40 border-2 border-brandDark rounded-2xl flex gap-3">
+                    <span class="text-2xl">📅</span>
+                    <div>
+                        <h4 class="font-title text-sm text-brandDark">1. 일요일엔 완벽 셧다운!</h4>
+                        <p class="text-xs text-gray-600 mt-1">독일 마트는 일요일 및 공휴일에 법적으로 문을 닫아요! 토요일 저녁 전에는 필수 식료품 쟁이기 필수!</p>
+                    </div>
+                </div>
+                <div class="p-4 bg-brandYellow/40 border-2 border-brandDark rounded-2xl flex gap-3">
+                    <span class="text-2xl">♻️</span>
+                    <div>
+                        <h4 class="font-title text-sm text-brandDark">2. 공병 보증금(Pfand) 돌려받기</h4>
+                        <p class="text-xs text-gray-600 mt-1">캔이나 플라스틱 병은 뒤에 Pfand 로고가 적혀있으면 대당 0.25유로 보증금이 붙어요! 버리지 말고 꼭 기계에 넣어 영수증 캐시백 받으세요.</p>
+                    </div>
+                </div>
+                <div class="p-4 bg-brandYellow/40 border-2 border-brandDark rounded-2xl flex gap-3">
+                    <span class="text-2xl">⚡</span>
+                    <div>
+                        <h4 class="font-title text-sm text-brandDark">3. 미친 듯한 계산대 스피드 서바이벌</h4>
+                        <p class="text-xs text-gray-600 mt-1">캐셔분들의 결제 속도는 초고속! 물건은 바코드가 찍히자마자 카트로 무조건 빨리 쓸어 담은 후에 옆 구역에서 천천히 정리하세요.</p>
+                    </div>
+                </div>
+                <div class="p-4 bg-brandYellow/40 border-2 border-brandDark rounded-2xl flex gap-3">
+                    <span class="text-2xl">🛍️</span>
+                    <div>
+                        <h4 class="font-title text-sm text-brandDark">4. 장바구니 에코백 필수 소지</h4>
+                        <p class="text-xs text-gray-600 mt-1">비닐봉지나 종이쇼핑백은 무료로 제공되지 않으며 꽤 비싸요! 무조건 개인 가방이나 에코백을 챙겨 다니세요.</p>
+                    </div>
+                </div>
+                <div class="p-4 bg-brandYellow/40 border-2 border-brandDark rounded-2xl flex gap-3">
+                    <span class="text-2xl">🪙</span>
+                    <div>
+                        <h4 class="font-title text-sm text-brandDark">5. 쇼핑카트는 1유로 필수</h4>
+                        <p class="text-xs text-gray-600 mt-1">카트를 뽑을 때는 1유로 또는 50센트 동전이 필요해요. 쇼핑 후 카트를 돌려놓으면 돌려받을 수 있답니다!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MBTI Modal -->
+    <div id="mbti-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brandDark/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl transform scale-95 transition-transform duration-300 relative border-4 border-brandDark p-6">
+            <button onclick="closeMbtiModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-brandCream text-brandDark flex items-center justify-center hover:bg-brandChoco hover:text-white border-2 border-brandDark transition-all shadow-md z-10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Test Area -->
+            <div id="mbti-test-area" class="space-y-6">
+                <div class="text-center">
+                    <span class="text-xs font-bold text-brandChoco uppercase tracking-wider block mb-1">디저트 MBTI 테스트 🧪</span>
+                    <h3 id="mbti-question-title" class="font-title text-xl text-brandDark leading-relaxed">질문이 나오는 중...</h3>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-brandCream border-2 border-brandDark h-3 rounded-full overflow-hidden p-[2px]">
+                    <div id="mbti-progress" class="bg-brandOrange h-full rounded-full transition-all duration-300" style="width: 33%"></div>
+                </div>
+
+                <div class="space-y-3">
+                    <button id="mbti-opt-a" onclick="submitMbtiAnswer('A')" class="w-full p-4 rounded-2xl border-2 border-brandDark hover:bg-brandYellow hover:scale-[1.01] transition-all text-left text-sm font-semibold text-brandDark shadow-[3px_3px_0px_#3E2723]">옵션 A</button>
+                    <button id="mbti-opt-b" onclick="submitMbtiAnswer('B')" class="w-full p-4 rounded-2xl border-2 border-brandDark hover:bg-brandYellow hover:scale-[1.01] transition-all text-left text-sm font-semibold text-brandDark shadow-[3px_3px_0px_#3E2723]">옵션 B</button>
+                </div>
+            </div>
+
+            <!-- Result Area (Initially Hidden) -->
+            <div id="mbti-result-area" class="hidden text-center space-y-6">
+                <div class="space-y-1">
+                    <span class="text-xs font-bold text-brandOrange tracking-wide uppercase block">✨ 내 당 충전 성향 결과 ✨</span>
+                    <h3 id="mbti-result-type" class="font-title text-2xl text-brandDark">바삭고소 달다구리 킬러</h3>
+                </div>
+
+                <div class="p-5 bg-brandCream border-3 border-brandDark rounded-3xl relative overflow-hidden shadow-sweet">
+                    <div id="mbti-result-emoji" class="text-6xl mb-3 animate-character-bounce">🍫</div>
+                    <h4 id="mbti-result-snack-title" class="font-title text-base text-brandChoco mb-1">Moser Roth 초콜릿</h4>
+                    <p id="mbti-result-desc" class="text-xs text-gray-500 font-semibold leading-relaxed">고급스러운 카카오 향과 기분 좋은 달콤함으로 하루의 스트레스를 싹 날리는 힐링형 인간!</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="resetMbti()" class="py-3 rounded-xl border-2 border-brandDark text-brandDark font-title text-xs hover:bg-gray-100 transition-colors shadow-[2px_2px_0px_#3E2723]">
+                        다시 테스트하기
+                    </button>
+                    <button id="mbti-add-to-cart-btn" class="py-3 rounded-xl bg-brandChoco text-white font-title text-xs hover:bg-brandDark transition-colors border-2 border-brandDark shadow-[2px_2px_0px_#3E2723]">
+                        바구니에 담기
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Sidebar Drawer -->
+    <div id="cart-drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-white shadow-2xl border-l-4 border-brandDark transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Header -->
+        <div class="p-6 border-b-4 border-brandDark flex justify-between items-center bg-brandYellow/40">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-cookie-bite text-brandChoco text-xl"></i>
+                <h3 class="font-title text-lg font-bold text-brandDark">털어올 뽀짝 장바구니</h3>
+            </div>
+            <button onclick="toggleCart()" class="w-8 h-8 rounded-full bg-white text-gray-500 flex items-center justify-center hover:bg-brandChoco hover:text-white border-2 border-brandDark transition-all shadow-sm">
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- List Elements Container -->
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Dynamic Injection -->
+        </div>
+
+        <!-- Drawer Footer calculations -->
+        <div class="p-6 border-t-4 border-brandDark bg-brandCream space-y-4">
+            <div class="flex justify-between items-center text-sm font-bold text-brandDark">
+                <span>총 담은 간식 개수</span>
+                <span id="cart-total-count" class="font-title text-brandChoco">0개</span>
+            </div>
+            <div class="flex justify-between items-end border-b-2 border-dashed border-gray-200 pb-4">
+                <span class="text-sm font-bold text-brandDark">대략적 마트 소요예산</span>
+                <div class="text-right">
+                    <span id="cart-total-euro" class="block font-title text-2xl font-bold text-brandChoco">€0.00</span>
+                    <span id="cart-total-krw" class="block text-xs text-gray-500 font-bold">(약 0원)</span>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="clearCart()" class="py-3.5 rounded-xl border-2 border-brandDark text-brandDark font-title text-xs hover:bg-red-50 hover:text-red-600 transition-all flex items-center justify-center gap-1 shadow-[2px_2px_0px_#3E2723]">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span>전부비우기</span>
+                </button>
+                <button onclick="copyCartToClipboard()" class="py-3.5 rounded-xl bg-brandChoco text-white font-title text-xs hover:scale-105 transition-all flex items-center justify-center gap-1.5 border-2 border-brandDark shadow-[2px_2px_0px_#3E2723]">
+                    <i class="fa-solid fa-share-nodes"></i>
+                    <span>리스트 복사하기!</span>
+                </button>
+            </div>
+            <p class="text-[10px] text-gray-400 font-bold text-center">※ 현지 가격은 환율이나 지점마다 쬐끔 차이날 수 있어요!</p>
+        </div>
+    </div>
+
+    <!-- User Guestbook/Comments Section -->
+    <section id="comments-section" class="py-20 bg-brandCream px-4 border-b-4 border-brandDark relative overflow-hidden">
+        <!-- Background elements -->
+        <div class="absolute top-10 right-[3%] text-4.5xl opacity-15 animate-float-sweet" style="animation-duration: 5.5s;">🍩</div>
+        <div class="absolute bottom-8 left-[3%] text-4.5xl opacity-15 animate-float-sweet" style="animation-duration: 6.8s;">🍫</div>
+
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-brandChoco font-title text-sm tracking-widest uppercase block mb-2">💬 JELLYBEARS TALK</span>
+                <h2 class="font-title text-3xl md:text-4xl font-bold text-brandDark">탐정단 실시간 맛평가 & 방명록</h2>
+                <p class="text-gray-500 font-semibold mt-2 text-sm md:text-base">독일 마트 털고 온 솔직후기 실시간으로 공유해요! 🧸💛</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- Left: Comment Input Form -->
+                <div class="lg:col-span-5 bg-white p-6 rounded-3xl border-4 border-brandDark shadow-[6px_6px_0px_#3E2723] space-y-4 relative z-10">
+                    <h3 class="font-title text-base font-bold text-brandDark mb-2 flex items-center gap-2">
+                        <span>📝 나도 한줄평 슬쩍 얹기 ✍️</span>
+                    </h3>
+                    
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-brandDark/80">닉네임</label>
+                        <input type="text" id="comment-nickname" placeholder="달달구리러버" class="w-full px-4 py-2.5 rounded-xl border-2 border-brandDark focus:outline-none focus:border-brandChoco text-sm font-semibold">
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-brandDark/80">나의 대표 이모지</label>
+                        <div class="flex flex-wrap gap-2" id="emoji-selector">
+                            <button onclick="selectCommentEmoji('🧸')" class="comment-emoji-btn w-10 h-10 rounded-xl border-2 border-brandDark bg-brandChoco text-white text-lg flex items-center justify-center transition-all shadow-[2px_2px_0px_#3E2723]">🧸</button>
+                            <button onclick="selectCommentEmoji('🍫')" class="comment-emoji-btn w-10 h-10 rounded-xl border-2 border-brandDark bg-white text-lg flex items-center justify-center transition-all shadow-[2px_2px_0px_#3E2723] hover:bg-brandCream">🍫</button>
+                            <button onclick="selectCommentEmoji('🍩')" class="comment-emoji-btn w-10 h-10 rounded-xl border-2 border-brandDark bg-white text-lg flex items-center justify-center transition-all shadow-[2px_2px_0px_#3E2723] hover:bg-brandCream">🍩</button>
+                            <button onclick="selectCommentEmoji('🧁')" class="comment-emoji-btn w-10 h-10 rounded-xl border-2 border-brandDark bg-white text-lg flex items-center justify-center transition-all shadow-[2px_2px_0px_#3E2723] hover:bg-brandCream">🧁</button>
+                            <button onclick="selectCommentEmoji('🥨')" class="comment-emoji-btn w-10 h-10 rounded-xl border-2 border-brandDark bg-white text-lg flex items-center justify-center transition-all shadow-[2px_2px_0px_#3E2723] hover:bg-brandCream">🥨</button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-brandDark/80">생생한 한줄평</label>
+                        <textarea id="comment-text" rows="3" placeholder="예: 알디 Moser Roth 다크 초콜릿 진짜 기절하는 맛임..." class="w-full px-4 py-2.5 rounded-xl border-2 border-brandDark focus:outline-none focus:border-brandChoco text-sm font-semibold resize-none"></textarea>
+                    </div>
+
+                    <button onclick="submitComment()" class="w-full py-4 rounded-2xl bg-brandChoco text-white font-title text-sm hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 border-2 border-brandDark shadow-[3px_3px_0px_#3E2723]">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>방명록에 박제하기!</span>
+                    </button>
+                </div>
+
+                <!-- Right: Comments Feed Display -->
+                <div class="lg:col-span-7 flex flex-col gap-4 relative z-10">
+                    <div class="flex justify-between items-center mb-1">
+                        <h3 class="font-title text-base font-bold text-brandDark flex items-center gap-2">
+                            <span>💬 탐정 수다방 피드</span>
+                        </h3>
+                        <span id="comment-count-badge" class="text-xs font-title text-brandChoco bg-brandChoco/10 border-2 border-brandChoco px-3 py-1 rounded-full">3개 이야기</span>
+                    </div>
+
+                    <div id="comments-list" class="space-y-4 max-h-[420px] overflow-y-auto pr-2">
+                        <!-- JS Dynamic Insertion -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Area -->
+    <section id="cta" class="py-20 bg-brandChoco text-white px-4 relative overflow-hidden border-b-4 border-brandDark">
+        <div class="absolute -top-16 -left-16 w-60 h-60 bg-white/10 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-16 -right-16 w-60 h-60 bg-brandDark/20 rounded-full blur-3xl"></div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10 space-y-6">
+            <span class="text-brandYellow font-title text-sm tracking-widest uppercase block">Spread Sweetness</span>
+            <h2 class="font-title text-3xl md:text-5xl font-bold leading-tight">독일 여행 가는 친구 단톡방에<br>이 꿀맛 보물지도를 당장 공유ㄱㄱ 🧸</h2>
+            <p class="text-sm md:text-base text-brandYellow/90 max-w-xl mx-auto font-semibold">
+                아무것도 몰라 맛없는 일반 비스킷이나 질긴 젤리만 잔뜩 사는 친구들에게 이 꿀가이드를 얼른 링크 복사로 날려보세요!
+            </p>
+            <div class="pt-4">
+                <button onclick="copySiteLink()" class="px-8 py-4 rounded-2xl bg-brandDark text-white hover:bg-brandYellow hover:text-brandDark font-title text-base md:text-lg transition-all border-3 border-white shadow-[6px_6px_0px_rgba(0,0,0,0.3)] inline-flex items-center gap-2">
+                    <i class="fa-solid fa-link animate-pulse"></i>
+                    <span>보물지도 링크 복사하기</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Area -->
+    <footer class="bg-brandDark text-gray-300 py-16 px-4">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+            <div class="text-center md:text-left space-y-2">
+                <div class="flex items-center justify-center md:justify-start gap-2">
+                    <span class="text-2xl">🧸</span>
+                    <span class="font-title text-lg font-bold text-white block">Süßes Archiv</span>
+                </div>
+                <p class="text-xs text-gray-400 max-w-sm font-medium leading-relaxed">
+                    독일 여행을 더 달달하고 위트 넘치게 만들기 위해 탐정단이 정성껏 마련한 마트 비밀 보물지도 아카이브입니다.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-6 text-xs font-title">
+                <a href="#about" class="hover:text-[#8D6E63] transition-colors">탐색 소개</a>
+                <a href="#map-section" class="hover:text-[#8D6E63] transition-colors">독일 마트 보물지도</a>
+                <a href="https://github.com" target="_blank" class="hover:text-[#8D6E63] transition-colors"><i class="fa-brands fa-github mr-1"></i>개발 정보</a>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-12 pt-8 border-t border-white/10 text-center text-[11px] text-gray-500 font-bold">
+            <p>&copy; 2026 Süßes Archiv. All rights reserved. Created with 🤎 and sweet 🍫 in Germany.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Modal Feedback -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-brandDark text-white px-5 py-3.5 rounded-2xl text-xs font-title shadow-2xl border-2 border-brandChoco transition-all opacity-0 translate-y-10 pointer-events-none flex items-center gap-2">
+        <span id="toast-icon">🧸</span>
+        <span id="toast-msg">바구니에 소중히 보관했곰!</span>
+    </div>
+
+    <script>
+        const sweetsData = [
+            // ALDI (aldi)
+            {
+                id: 'aldi-1',
+                market: 'aldi',
+                marketDisplay: 'ALDI',
+                category: 'chocolate',
+                categoryDisplay: '🍫 초콜릿',
+                title: 'Moser Roth Edel Bitter 70%',
+                brand: 'Moser Roth',
+                emoji: '🍫',
+                price: 1.49,
+                targetRec: '초콜릿 장인 & 홈카페 마니아',
+                review: '카카오 70% 특유의 깊고 쌉쌀한 초콜릿 풍미가 고급 지게 느껴지는 가성비 극강의 명품 초콜릿이에요!',
+                scales: { sweet: 2, sour: 1, crunch: 1 }
+            },
+            {
+                id: 'aldi-2',
+                market: 'aldi',
+                marketDisplay: 'ALDI',
+                category: 'biscuit',
+                categoryDisplay: '🍪 과자',
+                title: 'Knoppers 헤이즐넛 웨하스',
+                brand: 'Storck',
+                emoji: '🍪',
+                price: 1.89,
+                targetRec: '초강력 바삭함 애호가',
+                review: '헤이즐넛, 코코아 크림, 웨하스의 4단계 우당탕 바삭 조합! 우유랑 먹으면 그냥 바로 순식간에 순삭 각!',
+                scales: { sweet: 5, sour: 1, crunch: 5 }
+            },
+            {
+                id: 'aldi-3',
+                market: 'aldi',
+                marketDisplay: 'ALDI',
+                category: 'gummy',
+                categoryDisplay: '🍇 젤리',
+                title: 'Gut Bio 유기농 과일 젤리',
+                brand: 'Gut Bio',
+                emoji: '🍇',
+                price: 1.29,
+                targetRec: '순하고 말랑한 맛 찾는 탐험가',
+                review: '인공 색소 없이 천연 과즙만 가득 눌러 담아 질기지 않고 말랑쫀득해서 정신 차리면 한 봉지 뚝딱함;',
+                scales: { sweet: 3, sour: 4, crunch: 2 }
+            },
+            {
+                id: 'aldi-4',
+                market: 'aldi',
+                marketDisplay: 'ALDI',
+                category: 'bakery',
+                categoryDisplay: '🍩 빵코너',
+                title: 'ALDI 즉석 버터 프레첼',
+                brand: 'Meine Backwelt',
+                emoji: '🥨',
+                price: 0.39,
+                targetRec: '짭조름 빵 순례자',
+                review: '알디 내부 오븐기에서 즉석으로 갓 구워낸 바삭 짭조름의 극치! 0.39유로면 진짜 남는 게 있나 싶음!',
+                scales: { sweet: 1, sour: 1, crunch: 4 }
+            },
+
+            // REWE (rewe)
+            {
+                id: 'rewe-1',
+                market: 'rewe',
+                marketDisplay: 'REWE',
+                category: 'chocolate',
+                categoryDisplay: '🍫 초코',
+                title: 'Feine Welt 피스타치오 스프레드',
+                brand: 'REWE Feine Welt',
+                emoji: '🟢',
+                price: 2.79,
+                targetRec: '꾸덕꾸덕 피스타치오 중독자',
+                review: '피스타치오계의 악마의 크림! 식빵이나 비스킷에 발라먹기만 해도 피로가 싹 가시는 맛!',
+                scales: { sweet: 5, sour: 1, crunch: 2 }
+            },
+            {
+                id: 'rewe-2',
+                market: 'rewe',
+                marketDisplay: 'REWE',
+                category: 'gummy',
+                categoryDisplay: '🍇 젤리',
+                title: 'Ja! 구미베어 대용량 패키지',
+                brand: 'Ja!',
+                emoji: '🧸',
+                price: 0.99,
+                targetRec: '선물 살포용 단체 기념품',
+                review: '단돈 1유로의 대용량 구미베어! 질기지 않고 적당히 상큼 달달해서 인간사료급으로 들어감',
+                scales: { sweet: 4, sour: 2, crunch: 2 }
+            },
+            {
+                id: 'rewe-3',
+                market: 'rewe',
+                marketDisplay: 'REWE',
+                category: 'biscuit',
+                categoryDisplay: '🍪 과자',
+                title: 'Bahlsen Messino 오렌지 초코',
+                brand: 'Bahlsen',
+                emoji: '🍊',
+                price: 2.19,
+                targetRec: '상큼초코 마니아',
+                review: '부드러운 케이크 시트 위에 새콤한 오렌지 젤리와 다크 초코가 코팅되어 씹자마자 입안에서 페스티벌 열림!',
+                scales: { sweet: 4, sour: 3, crunch: 2 }
+            },
+            {
+                id: 'rewe-4',
+                market: 'rewe',
+                marketDisplay: 'REWE',
+                category: 'icecream',
+                categoryDisplay: '🍦 아킴',
+                title: '쿠키도우 파인트 아이스크림',
+                brand: 'REWE Beste Wahl',
+                emoji: '🍨',
+                price: 2.99,
+                targetRec: '하루 끝 혈당 힐링이 필요한 분',
+                review: '해외 고가 브랜드 대비 반값! 쿠키도우 아낌없이 박혀서 리치함 그 자체임 ㅠㅠ',
+                scales: { sweet: 5, sour: 1, crunch: 3 }
+            },
+
+            // dm (dm)
+            {
+                id: 'dm-1',
+                market: 'dm',
+                marketDisplay: 'dm',
+                category: 'biscuit',
+                categoryDisplay: '🍪 과자',
+                title: 'dmBio 딩켈 이중 초코 샌드쿠키',
+                brand: 'dmBio',
+                emoji: '🍪',
+                price: 1.69,
+                targetRec: '유기농 건강 디저트파',
+                review: '유기농 밀로 만들어 고소하고 담백한 비스킷 사이에 진한 카카오가 들어있어 길티프리 간식으로 강추!',
+                scales: { sweet: 3, sour: 1, crunch: 4 }
+            },
+            {
+                id: 'dm-2',
+                market: 'dm',
+                marketDisplay: 'dm',
+                category: 'gummy',
+                categoryDisplay: '🍇 젤리',
+                title: 'Mivolis 비타민 맛 구미 영양제',
+                brand: 'Mivolis',
+                emoji: '💊',
+                price: 1.49,
+                targetRec: '맛있는 영양 보충 필요러',
+                review: '이건 그냥 맛도리 젤리임; 하루 권장량 조절이 너무 힘들어서 한 통 순삭할 뻔 함',
+                scales: { sweet: 3, sour: 4, crunch: 3 }
+            },
+            {
+                id: 'dm-3',
+                market: 'dm',
+                marketDisplay: 'dm',
+                category: 'bakery',
+                categoryDisplay: '🍩 빵코너',
+                title: 'dmBio 비건 시나몬 롤',
+                brand: 'dmBio',
+                emoji: '🥮',
+                price: 1.99,
+                targetRec: '시나몬 러버 & 채식가',
+                review: '전자레인지에 20초만 데워먹어도 버터향이 방 안 가득 채워지는 시나몬 매직!',
+                scales: { sweet: 4, sour: 1, crunch: 2 }
+            },
+
+            // EDEKA (edeka)
+            {
+                id: 'edeka-1',
+                market: 'edeka',
+                marketDisplay: 'EDEKA',
+                category: 'chocolate',
+                categoryDisplay: '🍫 초코',
+                title: 'Selection 통 마카다미아 초코',
+                brand: 'EDEKA Selection',
+                emoji: '🌰',
+                price: 2.49,
+                targetRec: '리치하고 고소한 고급 단맛',
+                review: '에데카 프리미엄 셀렉션 제품! 통 마카다미아가 아득아득 가득 씹혀서 고급진 맛의 끝판왕임',
+                scales: { sweet: 3, sour: 1, crunch: 4 }
+            },
+            {
+                id: 'edeka-2',
+                market: 'edeka',
+                marketDisplay: 'EDEKA',
+                category: 'biscuit',
+                categoryDisplay: '🍪 과자',
+                title: 'Bahlsen Pick Up! 미니 더블초코',
+                brand: 'Bahlsen',
+                emoji: '🍫',
+                price: 2.29,
+                targetRec: '오독오독 식감 대왕',
+                review: '바삭 바삭 비스킷 사이에 레알 통짜 판초콜릿이 샌드되어 씹자마자 스트레스 바로 날아감!',
+                scales: { sweet: 4, sour: 1, crunch: 5 }
+            },
+            {
+                id: 'edeka-3',
+                market: 'edeka',
+                marketDisplay: 'EDEKA',
+                category: 'icecream',
+                categoryDisplay: '🍦 아킴',
+                title: 'Premium 피스타치오 아이스크림',
+                brand: 'EDEKA Selection',
+                emoji: '🍦',
+                price: 3.49,
+                targetRec: '진짜 피스타치오 사냥꾼',
+                review: '인공 시럽 향이 아니라 볶은 피스타치오 분태가 통째로 들어가서 고소달달 그 잡채',
+                scales: { sweet: 3, sour: 1, crunch: 3 }
+            },
+
+            // LIDL (lidl)
+            {
+                id: 'lidl-1',
+                market: 'lidl',
+                marketDisplay: 'LIDL',
+                category: 'bakery',
+                categoryDisplay: '🍩 빵코너',
+                title: '시나몬 카다멈 롤 (Franzbrötchen)',
+                brand: 'Lidl Backshop',
+                emoji: '🥮',
+                price: 0.69,
+                targetRec: '함부르크 오리지널 감성 빵순이',
+                review: '리들 매장 내부 빵 굽는 기계 최고 아웃풋! 시나몬 가루와 버터가 겹겹이 층을 이뤄 겉바속촉 그 자체!',
+                scales: { sweet: 5, sour: 1, crunch: 3 }
+            },
+            {
+                id: 'lidl-2',
+                market: 'lidl',
+                marketDisplay: 'LIDL',
+                category: 'icecream',
+                categoryDisplay: '🍦 아킴',
+                title: 'Gelatelli 아몬드 스틱바',
+                brand: 'Gelatelli',
+                emoji: '🍫',
+                price: 2.49,
+                targetRec: '매그넘 초코바 환자',
+                review: '대형 유명 브랜드 초코바와 싱크로율 98%인데 가격은 거의 3분의 1! 코팅 초콜릿이 엄청 두껍고 견고해요!',
+                scales: { sweet: 5, sour: 1, crunch: 4 }
+            },
+            {
+                id: 'lidl-3',
+                market: 'lidl',
+                marketDisplay: 'LIDL',
+                category: 'chocolate',
+                categoryDisplay: '🍫 초코',
+                title: 'Mister Choc 바나나 초콜릿바',
+                brand: 'Mister Choc',
+                emoji: '🍌',
+                price: 1.39,
+                targetRec: '초코바나나 극성 팬',
+                review: '마시멜로같이 폭신한 바나나향 젤리폼 내부를 초콜릿으로 탄탄하게 입혀 당 충전 필요할 때 직빵!',
+                scales: { sweet: 5, sour: 2, crunch: 2 }
+            },
+
+            // Kaufland (kaufland)
+            {
+                id: 'kaufland-1',
+                market: 'kaufland',
+                marketDisplay: 'Kaufland',
+                category: 'biscuit',
+                categoryDisplay: '🍪 과자',
+                title: 'K-Classic 슈페쿨라티우스 스프레드',
+                brand: 'K-Classic',
+                emoji: '🍯',
+                price: 1.99,
+                targetRec: '겨울 맛 쿠키 시나몬 매니아',
+                review: '독일 겨울 필수 쿠키인 슈페쿨라티우스(벨기에풍 로투스맛)를 통째로 곱게 갈아 완성한 엄청나게 꾸덕한 악마의 스프레드!',
+                scales: { sweet: 5, sour: 1, crunch: 2 }
+            },
+            {
+                id: 'kaufland-2',
+                market: 'kaufland',
+                marketDisplay: 'Kaufland',
+                category: 'chocolate',
+                categoryDisplay: '🍫 초코',
+                title: 'K-Classic 미니 초코쿠스 (Schokokuss)',
+                brand: 'K-Classic',
+                emoji: '🧁',
+                price: 1.49,
+                targetRec: '폭신폭신 구름 식감 맛탐정',
+                review: '파삭 깨지는 초콜릿 코팅 속을 세상 폭신달콤한 마시멜로 크림으로 가득 충전한 정통 독일 간식! 얼려먹으면 그냥 기절함',
+                scales: { sweet: 5, sour: 1, crunch: 1 }
+            },
+            {
+                id: 'kaufland-3',
+                market: 'kaufland',
+                marketDisplay: 'Kaufland',
+                category: 'icecream',
+                categoryDisplay: '🍦 아킴',
+                title: 'K-Classic 스파게티 아이스크림 패밀리팩',
+                brand: 'K-Classic',
+                emoji: '🍨',
+                price: 2.29,
+                targetRec: '가정용 고퀄 딸기바닐라 파티',
+                review: '독일 카페 최고 히트작 스파게티 아이스크림을 대용량으로 퍼먹는 가성비 파티 가능!',
+                scales: { sweet: 4, sour: 3, crunch: 1 }
+            },
+            {
+                id: 'kaufland-4',
+                market: 'kaufland',
+                marketDisplay: 'Kaufland',
+                category: 'bakery',
+                categoryDisplay: '🍩 빵코너',
+                title: 'Kaufland 즉석 미니 베를리너 잼 도넛',
+                brand: 'Kaufland Backshop',
+                emoji: '🍩',
+                price: 0.49,
+                targetRec: '초저렴 설탕 가루 도넛 러버',
+                review: '매장 베이커리 기계에서 갓 밀어낸 오리지널 베를리너! 겉면 슈가 파우더와 살구 잼은 무조건 보장된 필승 조합!',
+                scales: { sweet: 4, sour: 2, crunch: 1 }
+            }
+        ];
+
+        let currentMarket = 'aldi';
+        let currentCategory = 'all';
+        let shoppingCart = JSON.parse(localStorage.getItem('suessCart')) || [];
+
+        // Guestbook State Variables
+        let selectedCommentEmoji = '🧸';
+        const defaultComments = [
+            { id: 1, nickname: "Moser러버", emoji: "🍫", text: "모제 로스 카카오 70% 진짜 제 인생 초콜릿임! 매번 독일 갈 때마다 15개씩 쟁여옵니다 ㅠㅠ", date: "2026-07-13" },
+            { id: 2, nickname: "빵지순례대장", emoji: "🍩", text: "리들의 시나몬 프란츠브뢰첸 먹고 광명 찾음.. 따끈할 때 꼭 먹어보세요!!", date: "2026-07-12" },
+            { id: 3, nickname: "프로교환학생", emoji: "🥨", text: "카우플란트 K-Classic 제품들 개저렴해서 가난한 교환학생에게 완전 한 줄기 빛이에요!", date: "2026-07-10" }
+        ];
+        let comments = JSON.parse(localStorage.getItem('suessComments')) || defaultComments;
+
+        const EURO_TO_KRW = 1500;
+
+        // MBTI State Management
+        let mbtiCurrentStep = 0;
+        let mbtiAnswers = [];
+        const mbtiQuestions = [
+            {
+                q: "당장 충전이 시급한 내 스트레스 상태는?",
+                a: "기절 직전, 혀가 짜릿하게 마비될 단맛 소환! 🔥",
+                b: "은은한 에스프레소와 곁들일 고급지고 쌉싸름한 힐링 ☕"
+            },
+            {
+                q: "디저트를 씹을 때 내가 사랑하는 식감은?",
+                a: "바삭 바삭! 와작 와작! 귀가 시원한 크런치형 식감 🍪",
+                b: "입안에 넣자마자 솜사탕처럼 스르륵 녹는 극락 부드러움 🍦"
+            },
+            {
+                q: "기념품을 쓸어 담을 내 지갑 사정은 어떤가?",
+                a: "단돈 1유로대의 소소하지만 확실하고 검증된 행복! 🪙",
+                b: "영혼을 끌어모아 3유로 내외의 프리미엄급 선물 세팅 💎"
+            }
+        ];
+
+        window.onload = function() {
+            renderSweets();
+            updateCartUI();
+            renderComments();
+        }
+
+        function renderSweets() {
+            const grid = document.getElementById('sweets-grid');
+            grid.innerHTML = '';
+
+            const filtered = sweetsData.filter(item => {
+                const matchMarket = item.market === currentMarket;
+                const matchCategory = currentCategory === 'all' ? true : item.category === currentCategory;
+                return matchMarket && matchCategory;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full flex flex-col items-center justify-center py-20 text-gray-400">
+                        <span class="text-5xl mb-4 animate-character-bounce">🧸</span>
+                        <p class="font-title text-sm text-brandDark">앗, 이 카테고리는 아직 텅 비어있음! 🥲</p>
+                        <p class="text-xs text-gray-400 mt-1 font-bold">다른 뽀짝한 카테고리를 선택해보세요.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const krwPrice = Math.round(item.price * EURO_TO_KRW).toLocaleString();
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-3xl border-3 border-brandDark p-5 hover-bounce shadow-sweet hover:shadow-cute transition-all relative flex flex-col justify-between group cursor-pointer";
+                card.setAttribute('onclick', `openModal('${item.id}')`);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-start gap-2 mb-3">
+                            <span class="text-[9px] font-title px-2 py-0.5 rounded-md border-2 border-brandDark bg-brandChoco/10 text-brandChoco tracking-wide uppercase">${item.brand}</span>
+                            <span class="text-[10px] font-title text-brandDark/70">${item.categoryDisplay}</span>
+                        </div>
+                        
+                        <div class="flex gap-4 items-center mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-brandCream border-2 border-brandDark flex items-center justify-center text-3.5xl shadow-inner group-hover:scale-110 transition-transform">
+                                ${item.emoji}
+                            </div>
+                            <div>
+                                <h4 class="font-title text-sm md:text-base font-bold text-brandDark group-hover:text-brandChoco transition-colors line-clamp-1">${item.title}</h4>
+                                <p class="text-[10px] text-gray-400 font-bold mt-0.5 line-clamp-1">${item.targetRec}</p>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-brandDark/70 leading-relaxed font-semibold italic line-clamp-2 bg-brandCream p-3 rounded-2xl border-2 border-dashed border-gray-200 mb-4">
+                            "${item.review}"
+                        </p>
+                    </div>
+
+                    <div class="flex justify-between items-center pt-2.5 border-t-2 border-dashed border-gray-100">
+                        <div>
+                            <span class="block text-[8px] text-gray-400 font-bold uppercase">현지 가격</span>
+                            <span class="font-title text-base font-bold text-brandChoco">€${item.price.toFixed(2)}</span>
+                            <span class="text-[10px] text-gray-400 font-bold">(약 ${krwPrice}원)</span>
+                        </div>
+                        <button class="w-8 h-8 rounded-xl bg-brandCream text-brandDark flex items-center justify-center hover:bg-brandChoco hover:text-white border-2 border-brandDark transition-all shadow-sm">
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function selectMarket(marketKey) {
+            currentMarket = marketKey;
+
+            const pins = ['aldi', 'rewe', 'dm', 'edeka', 'lidl', 'kaufland'];
+            pins.forEach(pin => {
+                const element = document.getElementById(`pin-${pin}`);
+                if (element) {
+                    if (pin === marketKey) {
+                        element.classList.add('pin-active');
+                        element.querySelector('div').className = "w-10 h-10 rounded-full bg-brandChoco border-2 border-brandDark flex items-center justify-center shadow-lg scale-110 transition-transform duration-200";
+                    } else {
+                        element.classList.remove('pin-active');
+                        let originColor = "bg-brandDark";
+                        if (pin === 'aldi') originColor = "bg-[#001c47] text-white border-brandDark";
+                        if (pin === 'rewe') originColor = "bg-[#cc0000] text-white border-brandDark";
+                        if (pin === 'dm') originColor = "bg-[#1b3061] text-white border-brandDark";
+                        if (pin === 'edeka') originColor = "bg-[#004e9c] text-[#ffed00] border-brandDark";
+                        if (pin === 'lidl') originColor = "bg-[#0050aa] text-[#ffcc00] border-brandDark";
+                        if (pin === 'kaufland') originColor = "bg-[#e2001a] text-white border-brandDark";
+                        
+                        element.querySelector('div').className = `w-10 h-10 rounded-full ${originColor} border-2 flex items-center justify-center shadow-md transition-transform duration-200`;
+                    }
+                }
+            });
+
+            // Tab designs
+            pins.forEach(tab => {
+                const btn = document.getElementById(`tab-${tab}`);
+                if (btn) {
+                    if (tab === marketKey) {
+                        btn.className = "market-tab px-3.5 py-2 rounded-2xl text-center text-xs font-title transition-all bg-brandChoco text-white border-2 border-brandDark shadow-[3px_3px_0px_#3E2723]";
+                    } else {
+                        btn.className = "market-tab px-3.5 py-2 rounded-2xl text-center text-xs font-title transition-all bg-white text-brandDark hover:bg-brandChoco/10 border-2 border-brandDark shadow-[3px_3px_0px_#3E2723]";
+                    }
+                }
+            });
+
+            renderSweets();
+        }
+
+        function filterCategory(catKey) {
+            currentCategory = catKey;
+
+            const buttons = ['all', 'chocolate', 'gummy', 'biscuit', 'icecream', 'bakery'];
+            buttons.forEach(btn => {
+                const element = document.getElementById(`cat-${btn}`);
+                if (element) {
+                    if (btn === catKey) {
+                        element.className = "cat-btn px-4 py-2 rounded-full text-xs font-title bg-brandChoco text-white border-2 border-brandDark shadow-[2px_2px_0px_#3E2723] transition-all";
+                    } else {
+                        element.className = "cat-btn px-4 py-2 rounded-full text-xs font-title bg-white text-brandDark hover:bg-gray-100 border-2 border-brandDark shadow-[2px_2px_0px_#3E2723] transition-all";
+                    }
+                }
+            });
+
+            renderSweets();
+        }
+
+        function openModal(itemId) {
+            const item = sweetsData.find(s => s.id === itemId);
+            if (!item) return;
+
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-brand').textContent = `브랜드명: ${item.brand}`;
+            document.getElementById('modal-emoji').textContent = item.emoji;
+            document.getElementById('modal-market-badge').textContent = item.marketDisplay.toUpperCase();
+            document.getElementById('modal-category-badge').textContent = item.categoryDisplay;
+            document.getElementById('modal-review').textContent = `"${item.review}"`;
+            document.getElementById('modal-price').textContent = `€${item.price.toFixed(2)}`;
+            
+            const convertedKrw = Math.round(item.price * EURO_TO_KRW).toLocaleString();
+            document.getElementById('modal-krw-price').textContent = `(약 ${convertedKrw}원)`;
+            document.getElementById('modal-target-rec').innerHTML = `<i class="fa-solid fa-thumbs-up text-brandChoco"></i> ${item.targetRec}`;
+
+            updateModalScaleBar('sweet', item.scales.sweet);
+            updateModalScaleBar('sour', item.scales.sour);
+            updateModalScaleBar('crunch', item.scales.crunch);
+
+            const addBtn = document.getElementById('modal-add-btn');
+            addBtn.setAttribute('onclick', `addToCart('${item.id}'); closeModal();`);
+
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('pointer-events-none');
+            modal.classList.remove('opacity-0');
+            modal.querySelector('div').classList.remove('scale-95');
+            modal.querySelector('div').classList.add('scale-100');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('pointer-events-none');
+            modal.classList.add('opacity-0');
+            modal.querySelector('div').classList.remove('scale-100');
+            modal.querySelector('div').classList.add('scale-95');
+        }
+
+        function updateModalScaleBar(type, score) {
+            const bar = document.getElementById(`modal-bar-${type}`);
+            const text = document.getElementById(`modal-val-${type}`);
+            const percent = (score / 5) * 100;
+            bar.style.width = `${percent}%`;
+            text.textContent = `${score} / 5`;
+        }
+
+        function openSurvivalModal() {
+            const modal = document.getElementById('survival-modal');
+            modal.classList.remove('pointer-events-none', 'opacity-0');
+            modal.querySelector('div').classList.remove('scale-95');
+            modal.querySelector('div').classList.add('scale-100');
+        }
+
+        function closeSurvivalModal() {
+            const modal = document.getElementById('survival-modal');
+            modal.classList.add('pointer-events-none', 'opacity-0');
+            modal.querySelector('div').classList.remove('scale-100');
+            modal.querySelector('div').classList.add('scale-95');
+        }
+
+        function openMbtiModal() {
+            mbtiCurrentStep = 0;
+            mbtiAnswers = [];
+            const modal = document.getElementById('mbti-modal');
+            modal.classList.remove('pointer-events-none', 'opacity-0');
+            modal.querySelector('div').classList.remove('scale-95');
+            modal.querySelector('div').classList.add('scale-100');
+            
+            document.getElementById('mbti-test-area').classList.remove('hidden');
+            document.getElementById('mbti-result-area').classList.add('hidden');
+            
+            showMbtiQuestion();
+        }
+
+        function closeMbtiModal() {
+            const modal = document.getElementById('mbti-modal');
+            modal.classList.add('pointer-events-none', 'opacity-0');
+            modal.querySelector('div').classList.remove('scale-100');
+            modal.querySelector('div').classList.add('scale-95');
+        }
+
+        function showMbtiQuestion() {
+            if (mbtiCurrentStep < mbtiQuestions.length) {
+                const question = mbtiQuestions[mbtiCurrentStep];
+                document.getElementById('mbti-question-title').textContent = question.q;
+                document.getElementById('mbti-opt-a').textContent = question.a;
+                document.getElementById('mbti-opt-b').textContent = question.b;
+                
+                const percent = ((mbtiCurrentStep + 1) / mbtiQuestions.length) * 100;
+                document.getElementById('mbti-progress').style.width = `${percent}%`;
+            } else {
+                calculateMbti();
+            }
+        }
+
+        function submitMbtiAnswer(ans) {
+            mbtiAnswers.push(ans);
+            mbtiCurrentStep++;
+            showMbtiQuestion();
+        }
+
+        function calculateMbti() {
+            document.getElementById('mbti-test-area').classList.add('hidden');
+            document.getElementById('mbti-result-area').classList.remove('hidden');
+
+            const key = mbtiAnswers.join('');
+            let resultSnackId = 'aldi-1'; // Default
+            let title = '바삭고소 초코 러버';
+            let desc = '인생의 바삭함을 책임져줄 헤이즐넛 웨하스를 추천드려요!';
+
+            // Custom Mapping
+            if (key === 'AAA') {
+                resultSnackId = 'rewe-4';
+                title = '극강 혈당 스트레스 파괴자 🍨';
+                desc = '당신은 오늘 한도 초과급 꾸덕꾸덕한 리치함이 필요한 상태! REWE 쿠키도우 파인트를 수저로 푹 퍼서 기절해 보세요!';
+            } else if (key === 'AAB') {
+                resultSnackId = 'aldi-2';
+                title = '크런치 크러셔 바삭바삭 마니아 🍪';
+                desc = '와작와작 씹는 소리에 쾌감을 느끼는 당신! 알디의 명물 크노퍼스(Knoppers)로 즉시 바삭한 행복을 충전하세요!';
+            } else if (key === 'ABB') {
+                resultSnackId = 'kaufland-2';
+                title = '폭신말랑 구름 수집가 🧁';
+                desc = '입에 닿자마자 녹아내리는 극강의 부드러움을 갈망하시네요! Kaufland 미니 초코쿠스를 냉동실에 얼려 드셔보시길 추천해요!';
+            } else if (key === 'BAA') {
+                resultSnackId = 'edeka-2';
+                title = '스마트한 가성비 오독 초코파 🍫';
+                desc = '합리적인 가격에 가득 씹히는 초코를 원하시는군요! 에데카 Bahlsen Pick Up! 더블초코 비스킷으로 지갑도, 스트레스도 지켜보세요.';
+            } else if (key === 'BBA' || key === 'BBB') {
+                resultSnackId = 'aldi-1';
+                title = '에스프레소 장인, 품격 있는 초코 러버 ☕';
+                desc = '너무 달지 않고 묵직한 오리지널 카카오 향을 사랑하시는군요! Moser Roth 에델비터 70%는 당신과 영혼의 동반자입니다.';
+            } else {
+                resultSnackId = 'rewe-3';
+                title = '새콤상콤 과즙 러버 🍊';
+                desc = '초코 속 젤리가 샌드된 독특한 조화를 사랑하는 당신에게는 오렌지 젤리가 탑재된 Messino 케이크를 선사합니다!';
+            }
+
+            const targetSnack = sweetsData.find(s => s.id === resultSnackId) || sweetsData[0];
+            document.getElementById('mbti-result-type').textContent = title;
+            document.getElementById('mbti-result-emoji').textContent = targetSnack.emoji;
+            document.getElementById('mbti-result-snack-title').textContent = `${targetSnack.brand} ${targetSnack.title}`;
+            document.getElementById('mbti-result-desc').textContent = desc;
+
+            const cartBtn = document.getElementById('mbti-add-to-cart-btn');
+            cartBtn.setAttribute('onclick', `addToCart('${targetSnack.id}'); closeMbtiModal();`);
+        }
+
+        function resetMbti() {
+            openMbtiModal();
+        }
+
+        function addToCart(itemId) {
+            const targetItem = sweetsData.find(item => item.id === itemId);
+            if (!targetItem) return;
+
+            const existing = shoppingCart.find(cartItem => cartItem.id === itemId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                shoppingCart.push({
+                    ...targetItem,
+                    quantity: 1
+                });
+            }
+
+            saveAndSyncCart();
+            showToast(`🛒 [${targetItem.title}] 바구니에 무사히 킵-!`);
+        }
+
+        function removeFromCart(itemId) {
+            shoppingCart = shoppingCart.filter(item => item.id !== itemId);
+            saveAndSyncCart();
+            showToast(`🗑️ 바구니에서 삭제 완료!`);
+        }
+
+        function changeQuantity(itemId, diff) {
+            const item = shoppingCart.find(i => i.id === itemId);
+            if (!item) return;
+
+            item.quantity += diff;
+            if (item.quantity <= 0) {
+                removeFromCart(itemId);
+            } else {
+                saveAndSyncCart();
+            }
+        }
+
+        function clearCart() {
+            shoppingCart = [];
+            saveAndSyncCart();
+            showToast(`🧹 바구니 탈탈 비웠어요!`);
+        }
+
+        function saveAndSyncCart() {
+            localStorage.setItem('suessCart', JSON.stringify(shoppingCart));
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const drawerItems = document.getElementById('cart-items');
+            
+            let totalCount = 0;
+            let totalEuro = 0;
+
+            if (shoppingCart.length === 0) {
+                drawerItems.innerHTML = `
+                    <div class="text-center py-20 text-gray-400">
+                        <span class="text-6xl mb-4 block animate-character-bounce">🧸</span>
+                        <p class="font-title text-sm text-brandDark">바구니가 비어있다곰! 🥲</p>
+                        <p class="text-xs text-gray-400 mt-1 font-bold">지도에서 핀을 콕 찍어 과자를 채워주세요.</p>
+                    </div>
+                `;
+                badge.classList.add('scale-0');
+            } else {
+                drawerItems.innerHTML = '';
+                shoppingCart.forEach(item => {
+                    totalCount += item.quantity;
+                    totalEuro += (item.price * item.quantity);
+
+                    const row = document.createElement('div');
+                    row.className = "flex items-center gap-3 bg-brandCream p-3.5 rounded-2xl border-2 border-brandDark relative group shadow-sm";
+                    
+                    const calculatedRowPrice = (item.price * item.quantity).toFixed(2);
+
+                    row.innerHTML = `
+                        <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-2.5xl border-2 border-brandDark shadow-inner">
+                            ${item.emoji}
+                        </div>
+
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-1.5 mb-0.5">
+                                <span class="text-[8px] font-title px-1.5 py-0.5 rounded bg-brandDark text-white uppercase">${item.marketDisplay}</span>
+                                <span class="text-[9px] text-gray-400 font-bold">${item.brand}</span>
+                            </div>
+                            <h4 class="text-xs font-bold text-brandDark truncate pr-4">${item.title}</h4>
+                            <div class="flex items-center justify-between mt-1">
+                                <span class="text-xs font-title text-brandChoco">€${calculatedRowPrice}</span>
+                                
+                                <div class="flex items-center gap-2 bg-white border-2 border-brandDark rounded-lg px-1 py-0.5 shadow-sm">
+                                    <button onclick="changeQuantity('${item.id}', -1)" class="w-5 h-5 rounded hover:bg-gray-100 flex items-center justify-center text-xs font-bold text-gray-500"><i class="fa-solid fa-minus text-[8px]"></i></button>
+                                    <span class="text-xs font-title text-brandDark min-w-[12px] text-center">${item.quantity}</span>
+                                    <button onclick="changeQuantity('${item.id}', 1)" class="w-5 h-5 rounded hover:bg-gray-100 flex items-center justify-center text-xs font-bold text-gray-500"><i class="fa-solid fa-plus text-[8px]"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="removeFromCart('${item.id}')" class="absolute top-2 right-2 text-gray-300 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    `;
+                    drawerItems.appendChild(row);
+                });
+
+                badge.textContent = totalCount;
+                badge.classList.remove('scale-0');
+                badge.classList.add('scale-100');
+            }
+
+            document.getElementById('cart-total-count').textContent = `${totalCount}개`;
+            document.getElementById('cart-total-euro').textContent = `€${totalEuro.toFixed(2)}`;
+            const totalKrwCalculated = Math.round(totalEuro * EURO_TO_KRW).toLocaleString();
+            document.getElementById('cart-total-krw').textContent = `(약 ${totalKrwCalculated}원)`;
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.toggle('translate-x-full');
+        }
+
+        function selectCommentEmoji(emoji) {
+            selectedCommentEmoji = emoji;
+            const buttons = document.querySelectorAll('.comment-emoji-btn');
+            buttons.forEach(btn => {
+                if (btn.textContent === emoji) {
+                    btn.className = "comment-emoji-btn w-10 h-10 rounded-xl border-2 border-brandDark bg-brandChoco text-white text-lg flex items-center justify-center transition-all shadow-[2px_2px_0px_#3E2723]";
+                } else {
+                    btn.className = "comment-emoji-btn w-10 h-10 rounded-xl border-2 border-brandDark bg-white text-lg flex items-center justify-center transition-all shadow-[2px_2px_0px_#3E2723] hover:bg-brandCream";
+                }
+            });
+        }
+
+        function renderComments() {
+            const listContainer = document.getElementById('comments-list');
+            const countBadge = document.getElementById('comment-count-badge');
+            
+            listContainer.innerHTML = '';
+            countBadge.textContent = `${comments.length}개 이야기`;
+
+            comments.forEach(comment => {
+                const bubble = document.createElement('div');
+                bubble.className = "bg-white p-4 rounded-2xl border-2 border-brandDark shadow-[3px_3px_0px_#3E2723] flex gap-3.5 relative group animate-bubble";
+                bubble.style.animationDuration = "6s";
+                
+                bubble.innerHTML = `
+                    <div class="w-10 h-10 rounded-xl bg-brandCream border-2 border-brandDark flex items-center justify-center text-xl shrink-0 shadow-sm">
+                        ${comment.emoji}
+                    </div>
+                    <div class="flex-1 min-w-0 pr-4">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="text-xs font-title text-brandDark block truncate">${comment.nickname}</span>
+                            <span class="text-[9px] text-gray-400 font-bold block shrink-0">${comment.date}</span>
+                        </div>
+                        <p class="text-xs text-brandDark/85 font-semibold leading-relaxed">${comment.text}</p>
+                    </div>
+                    <button onclick="deleteComment(${comment.id})" class="absolute top-3.5 right-3.5 text-gray-300 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100">
+                        <i class="fa-solid fa-trash-can text-xs"></i>
+                    </button>
+                `;
+                listContainer.appendChild(bubble);
+            });
+        }
+
+        function submitComment() {
+            const nicknameInput = document.getElementById('comment-nickname');
+            const textInput = document.getElementById('comment-text');
+
+            const nickname = nicknameInput.value.trim();
+            const text = textInput.value.trim();
+
+            if (!nickname || !text) {
+                showToast("⚠️ 닉네임이랑 후기 내용은 적어주셔야죠! ✍️");
+                return;
+            }
+
+            const today = new Date().toISOString().split('T')[0];
+            const newComment = {
+                id: Date.now(),
+                nickname: nickname,
+                emoji: selectedCommentEmoji,
+                text: text,
+                date: today
+            };
+
+            comments.unshift(newComment);
+            localStorage.setItem('suessComments', JSON.stringify(comments));
+            renderComments();
+
+            nicknameInput.value = '';
+            textInput.value = '';
+            showToast("🧸 후기 등록 성공! 고마워요 🧡");
+        }
+
+        function deleteComment(commentId) {
+            comments = comments.filter(c => c.id !== commentId);
+            localStorage.setItem('suessComments', JSON.stringify(comments));
+            renderComments();
+            showToast("🗑️ 리뷰가 삭제되었습니다.");
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerHTML = msg;
+            
+            toast.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2500);
+        }
+
+        function copyCartToClipboard() {
+            if (shoppingCart.length === 0) {
+                showToast(`🧸 바구니가 아쉽게도 텅 비어있네요! 🥲`);
+                return;
+            }
+
+            let textOutput = "🇩🇪 [독일 마트 털기 뽀짝 장바구니 리스트]\n\n";
+            let grandTotalEuro = 0;
+
+            shoppingCart.forEach(item => {
+                const totalItemPrice = (item.price * item.quantity).toFixed(2);
+                grandTotalEuro += parseFloat(totalItemPrice);
+                textOutput += `• [${item.marketDisplay}] ${item.title} (${item.brand}) \n   개수: ${item.quantity}개 / 소계: €${totalItemPrice}\n   타입: ${item.targetRec}\n\n`;
+            });
+
+            const totalKrwCalculated = Math.round(grandTotalEuro * EURO_TO_KRW).toLocaleString();
+            textOutput += `------------------------------------\n총 예상 쇼핑 비용: €${grandTotalEuro.toFixed(2)} (약 ${totalKrwCalculated}원)\n※ 달콤한 독일 쇼핑 여행에 유용한 참고용으로 킵해두기! 🧸`;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = textOutput;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            showToast(`📋 복사 완료! 카톡으로 슥 보내보세요.`);
+        }
+
+        function copySiteLink() {
+            const currentUrl = window.location.href;
+            
+            const textarea = document.createElement('textarea');
+            textarea.value = currentUrl;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            showToast("🔗 링크 복사 완료! 당장 친구들 단톡방에 투척 🍫");
+        }
+    </script>
+</body>
+</html>
